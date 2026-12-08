@@ -1,0 +1,108 @@
+{
+  "modul": "beton",
+  "baslik": "Beton Dayanımı Tahmini",
+  "gorev": "regresyon",
+  "hedef": "dayanim_MPa",
+  "birim": "MPa",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "cimento_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 121.7,
+      "max": 539.7,
+      "medyan": 308.85
+    },
+    {
+      "ad": "curuf_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 298.1,
+      "medyan": 47.0
+    },
+    {
+      "ad": "kul_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 200.0,
+      "medyan": 29.700000000000003
+    },
+    {
+      "ad": "su_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 125.1,
+      "max": 224.9,
+      "medyan": 172.85000000000002
+    },
+    {
+      "ad": "superakiskan_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 19.96,
+      "medyan": 8.825
+    },
+    {
+      "ad": "iri_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 819.6,
+      "max": 1335.4,
+      "medyan": 1073.6
+    },
+    {
+      "ad": "ince_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 448.1,
+      "max": 866.3,
+      "medyan": 633.2
+    },
+    {
+      "ad": "yas_gun",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 3.0,
+      "max": 365.0,
+      "medyan": 28.0
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 3.6552169987234713,
+    "rmse": 4.744314368139129,
+    "r2": 0.9229076359336381
+  },
+  "taban": {
+    "mae": 14.17167921875,
+    "rmse": 17.10096387050714,
+    "r2": -0.00162608326826863
+  },
+  "algoritma": "GradientBoosting",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "n_estimators": 200,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "min_samples_leaf": 5,
+    "random_state": 42
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim veri seti yalnızca 400 numunelik karışım kaydı içerir; alışılmadık mineral katkılar veya ekstrem kür koşullarında dayanım tahmininde sapma görülebilir.",
+    "Eğitim verisindeki karışım bileşenleri, numune yaşı veya su/bağlayıcı dengesi aralığının dışındaki girdilerde model tahmini güvenilir olmayabilir.",
+    "Model yalnızca girdi formundaki karışım miktarları ve yaşına bakar; şantiye sıkıştırma kalitesi, hava sürüklenme oranı, agrega gradasyonu ve ortam sıcaklığı gibi saha etkenlerini dikkate almaz."
+  ],
+  "veri_ozeti": "84e3d1635f55ffcf4260d97b2946e767059dc1a59fc262982bb617879cb1fce1",
+  "paket_no": 2023232458,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-08"
+}
