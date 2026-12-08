@@ -1,0 +1,94 @@
+{
+  "modul": "maliyet",
+  "baslik": "İnşaat Maliyet Tahmini",
+  "gorev": "regresyon",
+  "hedef": "toplam_maliyet_TL",
+  "birim": "TL",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 300.0,
+      "max": 3493.0,
+      "medyan": 1998.5
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2020.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "A"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Antalya"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 13820409.353752589,
+    "rmse": 19729641.336617105,
+    "r2": 0.9315848940314042
+  },
+  "taban": {
+    "mae": 60964608.53125,
+    "rmse": 75614643.18970607,
+    "r2": -0.004905996191610473
+  },
+  "algoritma": "Gradient boosting + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "log",
+    "cv": "KFold(5, shuffle=True, random_state=42)",
+    "n_estimators": 200,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "min_samples_leaf": 2
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisi 400 projeden oluşur; güncel piyasa enflasyonu, malzeme fiyat şokları veya bölgesel işçilik değişimleri modelde doğrudan yer almaz.",
+    "Eğitim verisindeki alan (m2), kat sayısı veya inşaat yılı aralıklarının dışındaki çok büyük ya da çok küçük projelerde maliyet tahmini sapabilir.",
+    "Yalnızca temel yapı ve konum bilgilerini kullanır; zemin iyileştirme gereksinimi, mimari karmaşıklık veya özel cephe/malzeme tercihleri gibi detayları hesaba katmaz."
+  ],
+  "veri_ozeti": "d1ed03b8a0daf2460ca0d4868e819b8b24274d14957d0669cb91416d0b10732a",
+  "paket_no": 2023232458,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-08"
+}
