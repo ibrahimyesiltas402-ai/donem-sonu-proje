@@ -1,0 +1,92 @@
+{
+  "modul": "zemin",
+  "baslik": "Sıvılaşma Riski Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "sivilasma",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "PGA_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.4,
+      "medyan": 0.3
+    },
+    {
+      "ad": "derinlik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.5,
+      "max": 15.0,
+      "medyan": 7.5
+    },
+    {
+      "ad": "gwt_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.0,
+      "max": 3.0,
+      "medyan": 2.0
+    },
+    {
+      "ad": "N1_60",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.8,
+      "max": 100.2,
+      "medyan": 29.799999999999997
+    },
+    {
+      "ad": "ince_dane_yuzde",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 36.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "sigma_v_eff_kPa",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 20.5,
+      "max": 169.1,
+      "medyan": 88.6
+    }
+  ],
+  "siniflar": {
+    "0": "Sıvılaşma beklenmiyor",
+    "1": "Sıvılaşma riski var"
+  },
+  "cv": {
+    "accuracy": 0.8674698795180723,
+    "recall_pozitif": 0.9032258064516129,
+    "precision_pozitif": 0.7777777777777778
+  },
+  "taban": {
+    "accuracy": 0.6265060240963856,
+    "recall_pozitif": 0.0,
+    "precision_pozitif": 0.0
+  },
+  "algoritma": "Lojistik regresyon",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "cv": "GroupKFold(5) (sondaj_no)",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  },
+  "n_egitim": 332,
+  "sinirlar": [
+    "Eğitim verisi yaklaşık 300 SPT/sondaj kaydından oluşur; PGA_g, derinlik, yeraltı su seviyesi (gwt_m), N1_60, ince dane yüzdesi veya efektif gerilmenin eğitim aralığı dışındaki değerlerde sıvılaşma tahmininde sapma görülebilir.",
+    "Model yalnızca verilen altı temel parametreyi kullanır; deprem magnitüdü (Mw) etkisi, tabakalar arası drenaj/geçirgenlik koşulları veya ince danelerin plastisite özellikleri (PI) doğrudan modele girmez.",
+    "Sıvılaşma riskinde sıvılaşan tabakayı kaçırmak (yanlış negatif) mühendislik açısından kritik olduğundan, düşük olasılık eşiği veya farklı zemin davranışlarında ek geoteknik değerlendirme gerekir."
+  ],
+  "veri_ozeti": "1b6c641f28a1f26a4ab3365167029d05cd4d80f6417bfcf629c6defa5e602ee9",
+  "paket_no": 2023232458,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-08"
+}
